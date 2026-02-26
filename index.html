@@ -1,0 +1,1237 @@
+<!DOCTYPE html>
+<html lang="en" class="dark scroll-smooth">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>KICKZONE | Premium Sneakers &amp; Streetwear</title>
+    <meta name="description"
+        content="Shop exclusive sneakers, streetwear and premium apparel. Nike, Jordan, Yeezy, New Balance and more. Free shipping on orders over $150." />
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>tailwind.config = { darkMode: 'class', theme: { extend: { colors: { primary: '#7c3aed', accent: '#ec4899', dark: '#0f0f1a', darker: '#080810', surface: '#16162a', surfaceLight: '#1e1e35' }, fontFamily: { display: ['Outfit', 'sans-serif'], body: ['Inter', 'sans-serif'] } } } };</script>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800;900&family=Inter:wght@300;400;500;600;700&display=swap"
+        rel="stylesheet" />
+    <link rel="stylesheet" href="styles.css" />
+</head>
+
+<body class="bg-white dark:bg-dark text-gray-900 dark:text-gray-100 font-body transition-colors duration-300">
+
+    <!-- Search Overlay -->
+    <div id="search-overlay"
+        class="search-overlay fixed inset-0 z-[100] bg-black/90 flex items-start justify-center pt-32">
+        <div class="w-full max-w-2xl px-6">
+            <div class="flex items-center justify-between mb-8"><span
+                    class="text-white text-xl font-display">Search</span><button id="search-close"
+                    class="text-white hover:text-primary" aria-label="Close search"><svg class="w-6 h-6" fill="none"
+                        stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                            d="M6 18L18 6M6 6l12 12" />
+                    </svg></button></div>
+            <input id="search-input" type="text" placeholder="Search sneakers, brands, styles..."
+                class="newsletter-input w-full bg-transparent border-b-2 border-white/30 text-white text-2xl pb-4 outline-none focus:border-primary placeholder-white/40 font-display" />
+            <div class="mt-6 flex gap-3 flex-wrap">
+                <span class="text-sm text-white/50">Popular:</span>
+                <a href="#" class="text-sm text-white/70 hover:text-primary transition">Jordan 4</a>
+                <a href="#" class="text-sm text-white/70 hover:text-primary transition">Yeezy</a>
+                <a href="#" class="text-sm text-white/70 hover:text-primary transition">New Balance 550</a>
+                <a href="#" class="text-sm text-white/70 hover:text-primary transition">Dunks</a>
+            </div>
+        </div>
+    </div>
+
+    <!-- Mobile Menu Overlay -->
+    <div id="mobile-menu-overlay"
+        class="fixed inset-0 bg-black/60 z-40 opacity-0 pointer-events-none transition-opacity duration-300 lg:hidden">
+    </div>
+
+    <!-- Mobile Menu -->
+    <div id="mobile-menu"
+        class="fixed top-0 right-0 h-full w-80 bg-white dark:bg-surface z-50 transform translate-x-full transition-transform duration-300 lg:hidden shadow-2xl">
+        <div class="p-6">
+            <div class="flex justify-between items-center mb-8"><span
+                    class="text-xl font-display font-bold">Menu</span><button id="mobile-menu-close"
+                    aria-label="Close menu"><svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                            d="M6 18L18 6M6 6l12 12" />
+                    </svg></button></div>
+            <nav class="space-y-4">
+                <a href="#"
+                    class="block text-lg font-medium hover:text-primary transition py-2 border-b border-gray-200 dark:border-white/10">New
+                    Arrivals</a>
+                <a href="#"
+                    class="block text-lg font-medium hover:text-primary transition py-2 border-b border-gray-200 dark:border-white/10">Sneakers</a>
+                <a href="#"
+                    class="block text-lg font-medium hover:text-primary transition py-2 border-b border-gray-200 dark:border-white/10">Streetwear</a>
+                <a href="#"
+                    class="block text-lg font-medium hover:text-primary transition py-2 border-b border-gray-200 dark:border-white/10">Brands</a>
+                <a href="#"
+                    class="block text-lg font-medium hover:text-primary transition py-2 border-b border-gray-200 dark:border-white/10">Accessories</a>
+                <a href="#" class="block text-lg font-medium hover:text-primary transition py-2">Sale</a>
+            </nav>
+            <div class="mt-8 flex items-center gap-4">
+                <button id="dark-mode-toggle-mobile"
+                    class="p-2 rounded-full hover:bg-gray-200 dark:hover:bg-white/10 transition"
+                    aria-label="Toggle dark mode"><svg class="w-5 h-5 dark-mode-icon" fill="none" stroke="currentColor"
+                        viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                            d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z" />
+                    </svg></button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Announcement Bar -->
+    <div class="bg-primary text-white text-xs py-2 overflow-hidden">
+        <div class="animate-marquee whitespace-nowrap flex gap-16">
+            <span> FREE SHIPPING ON ORDERS OVER $150</span><span> NEW DROPS EVERY FRIDAY</span><span> 100% AUTHENTIC
+                GUARANTEED</span><span> 10% OFF YOUR FIRST ORDER — USE CODE: KICKZONE10</span>
+            <span> FREE SHIPPING ON ORDERS OVER $150</span><span> NEW DROPS EVERY FRIDAY</span><span> 100% AUTHENTIC
+                GUARANTEED</span><span> 10% OFF YOUR FIRST ORDER — USE CODE: KICKZONE10</span>
+        </div>
+    </div>
+
+    <!-- Navbar -->
+    <header id="navbar"
+        class="sticky top-0 z-30 bg-white dark:bg-dark border-b border-gray-200 dark:border-white/5 transition-all duration-300">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-16">
+                <!-- Logo -->
+                <a href="#" class="font-display font-black text-2xl tracking-tight">KICK<span
+                        class="text-primary">ZONE</span></a>
+                <!-- Desktop Nav -->
+                <nav class="hidden lg:flex items-center gap-8" aria-label="Main navigation">
+                    <a href="#"
+                        class="text-sm font-semibold uppercase tracking-wider hover:text-primary transition relative after:absolute after:bottom-0 after:left-0 after:w-0 after:h-0.5 after:bg-primary after:transition-all hover:after:w-full">New
+                        Arrivals</a>
+                    <a href="#"
+                        class="text-sm font-semibold uppercase tracking-wider hover:text-primary transition relative after:absolute after:bottom-0 after:left-0 after:w-0 after:h-0.5 after:bg-primary after:transition-all hover:after:w-full">Sneakers</a>
+                    <a href="#"
+                        class="text-sm font-semibold uppercase tracking-wider hover:text-primary transition relative after:absolute after:bottom-0 after:left-0 after:w-0 after:h-0.5 after:bg-primary after:transition-all hover:after:w-full">Streetwear</a>
+                    <a href="#"
+                        class="text-sm font-semibold uppercase tracking-wider hover:text-primary transition relative after:absolute after:bottom-0 after:left-0 after:w-0 after:h-0.5 after:bg-primary after:transition-all hover:after:w-full">Brands</a>
+                    <a href="#"
+                        class="text-sm font-semibold uppercase tracking-wider hover:text-primary transition relative after:absolute after:bottom-0 after:left-0 after:w-0 after:h-0.5 after:bg-primary after:transition-all hover:after:w-full">Accessories</a>
+                    <a href="#"
+                        class="text-sm font-semibold uppercase tracking-wider text-accent hover:text-primary transition">Sale</a>
+                </nav>
+                <!-- Icons -->
+                <div class="flex items-center gap-3">
+                    <button id="search-btn" class="p-2 hover:bg-gray-100 dark:hover:bg-white/10 rounded-full transition"
+                        aria-label="Search"><svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
+                        </svg></button>
+                    <button id="dark-mode-toggle"
+                        class="hidden lg:block p-2 hover:bg-gray-100 dark:hover:bg-white/10 rounded-full transition"
+                        aria-label="Toggle dark mode"><svg class="w-5 h-5 dark-mode-icon" fill="none"
+                            stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z" />
+                        </svg></button>
+                    <a href="#" class="p-2 hover:bg-gray-100 dark:hover:bg-white/10 rounded-full transition relative"
+                        aria-label="Cart"><svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                d="M16 11V7a4 4 0 00-8 0v4M5 9h14l1 12H4L5 9z" />
+                        </svg><span
+                            class="absolute -top-0.5 -right-0.5 w-4 h-4 bg-primary text-white text-[10px] rounded-full flex items-center justify-center font-bold">3</span></a>
+                    <button id="mobile-menu-btn"
+                        class="lg:hidden p-2 hover:bg-gray-100 dark:hover:bg-white/10 rounded-full transition"
+                        aria-label="Open menu"><svg class="w-6 h-6" fill="none" stroke="currentColor"
+                            viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                d="M4 6h16M4 12h16M4 18h16" />
+                        </svg></button>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Hero Slider -->
+    <section class="relative h-[70vh] sm:h-[80vh] lg:h-[85vh] bg-gray-50 overflow-hidden" aria-label="Featured drops">
+        <!-- Slide 1 -->
+        <div class="slide active" style="background:linear-gradient(135deg,#f5f3ff 0%,#ede9fe 50%,#f5f3ff 100%)">
+            <div class="absolute inset-0 flex items-center">
+                <div class="max-w-7xl mx-auto px-6 lg:px-8 w-full grid lg:grid-cols-2 gap-8 items-center">
+                    <div class="slide-content"><span
+                            class="inline-block px-4 py-1 bg-primary/15 text-primary text-xs font-bold uppercase tracking-widest rounded-full mb-4 badge-pulse">Just
+                            Dropped</span>
+                        <h1
+                            class="font-display text-4xl sm:text-5xl lg:text-7xl font-black leading-[1.05] mb-4 text-gray-900">
+                            AIR
+                            JORDAN 4<br /><span class="text-primary">RETRO</span></h1>
+                        <p class="text-gray-500 text-lg max-w-md mb-6">The iconic silhouette returns. Premium materials,
+                            legendary style.</p>
+                        <div class="flex gap-4"><a href="#"
+                                class="px-8 py-3 bg-primary hover:bg-primary/80 text-white font-semibold rounded-full transition-all hover:scale-105">Shop
+                                Now</a><a href="#"
+                                class="px-8 py-3 border border-gray-300 hover:border-primary text-gray-900 font-semibold rounded-full transition-all hover:text-primary">View
+                                Details</a></div>
+                    </div>
+                    <div class="hidden lg:flex justify-center"><img src="img/shoes2.png" alt="Air Jordan 4 Retro"
+                            class="drop-shadow-2xl transform -rotate-12 hover:rotate-0 transition-transform duration-700"
+                            loading="lazy" /></div>
+                </div>
+            </div>
+        </div>
+        <!-- Slide 2 -->
+        <div class="slide" style="background:linear-gradient(135deg,#f0f9ff 0%,#e0f2fe 50%,#f0f9ff 100%)">
+            <div class="absolute inset-0 flex items-center">
+                <div class="max-w-7xl mx-auto px-6 lg:px-8 w-full grid lg:grid-cols-2 gap-8 items-center">
+                    <div class="slide-content"><span
+                            class="inline-block px-4 py-1 bg-accent/15 text-accent text-xs font-bold uppercase tracking-widest rounded-full mb-4">Trending</span>
+                        <h1
+                            class="font-display text-4xl sm:text-5xl lg:text-7xl font-black leading-[1.05] mb-4 text-gray-900">
+                            NEW
+                            BALANCE<br /><span class="text-accent">550</span></h1>
+                        <p class="text-gray-500 text-lg max-w-md mb-6">The sneaker of the moment. Clean lines meet retro
+                            basketball energy.</p>
+                        <div class="flex gap-4"><a href="#"
+                                class="px-8 py-3 bg-accent hover:bg-accent/80 text-white font-semibold rounded-full transition-all hover:scale-105">Shop
+                                Now</a></div>
+                    </div>
+                    <div class="hidden lg:flex justify-center"><img src="img/shoes1.png" alt="New Balance 550"
+                            class="drop-shadow-2xl transform rotate-12 hover:rotate-0 transition-transform duration-700"
+                            loading="lazy" /></div>
+                </div>
+            </div>
+        </div>
+        <!-- Slide 3 -->
+        <div class="slide" style="background:linear-gradient(135deg,#fff7ed 0%,#ffedd5 50%,#fff7ed 100%)">
+            <div class="absolute inset-0 flex items-center">
+                <div class="max-w-7xl mx-auto px-6 lg:px-8 w-full grid lg:grid-cols-2 gap-8 items-center">
+                    <div class="slide-content"><span
+                            class="inline-block px-4 py-1 bg-red-500/15 text-red-500 text-xs font-bold uppercase tracking-widest rounded-full mb-4">Exclusive</span>
+                        <h1
+                            class="font-display text-4xl sm:text-5xl lg:text-7xl font-black leading-[1.05] mb-4 text-gray-900">
+                            HOODIES<br /><span class="text-red-500">BOOST 350</span></h1>
+                        <p class="text-gray-500 text-lg max-w-md mb-6">Limited stock. The Primeknit legend, redefined
+                            for the streets.</p>
+                        <div class="flex gap-4"><a href="#"
+                                class="px-8 py-3 bg-red-500 hover:bg-red-600 text-white font-semibold rounded-full transition-all hover:scale-105">Shop
+                                Now</a></div>
+                    </div>
+                    <div class="hidden lg:flex justify-center"><img src="img/hoodies.png" alt="Yeezy Boost 350"
+                            class="drop-shadow-2xl transform -rotate-6 hover:rotate-0 transition-transform duration-700"
+                            loading="lazy" /></div>
+                </div>
+            </div>
+        </div>
+        <!-- Controls -->
+        <button id="slider-prev"
+            class="absolute left-4 top-1/2 -translate-y-1/2 z-10 w-10 h-10 bg-black/10 hover:bg-black/20 rounded-full flex items-center justify-center text-gray-700 transition backdrop-blur-sm"
+            aria-label="Previous slide"><svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7" />
+            </svg></button>
+        <button id="slider-next"
+            class="absolute right-4 top-1/2 -translate-y-1/2 z-10 w-10 h-10 bg-black/10 hover:bg-black/20 rounded-full flex items-center justify-center text-gray-700 transition backdrop-blur-sm"
+            aria-label="Next slide"><svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7" />
+            </svg></button>
+        <div class="absolute bottom-6 left-1/2 -translate-x-1/2 z-10 flex gap-3">
+            <div class="slider-dot active"></div>
+            <div class="slider-dot"></div>
+            <div class="slider-dot"></div>
+        </div>
+    </section>
+
+    <!-- Featured Categories -->
+    <section class="py-16 lg:py-24 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 reveal">
+        <div class="text-center mb-12">
+            <h2 class="font-display text-3xl lg:text-5xl font-bold mb-3">Shop by Category</h2>
+            <p class="text-gray-500 dark:text-gray-400 text-lg">Find your perfect fit</p>
+        </div>
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+            <a href="#" class="category-card relative rounded-2xl overflow-hidden group h-72 sm:h-80 block"><img
+                    src="https://images.unsplash.com/photo-1552346154-21d32810aba3?w=600&h=500&fit=crop&q=80"
+                    alt="Sneakers"
+                    class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700"
+                    loading="lazy" />
+                <div class="absolute bottom-0 left-0 right-0 z-10 p-6">
+                    <h3 class="font-display text-2xl font-bold text-white">Sneakers</h3><span
+                        class="text-sm text-white/70 group-hover:text-primary transition">Shop Now →</span>
+                </div>
+            </a>
+            <a href="#" class="category-card relative rounded-2xl overflow-hidden group h-72 sm:h-80 block"><img
+                    src="https://images.unsplash.com/photo-1523398002811-999ca8dec234?w=600&h=500&fit=crop&q=80"
+                    alt="Streetwear"
+                    class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700"
+                    loading="lazy" />
+                <div class="absolute bottom-0 left-0 right-0 z-10 p-6">
+                    <h3 class="font-display text-2xl font-bold text-white">Streetwear</h3><span
+                        class="text-sm text-white/70 group-hover:text-accent transition">Shop Now →</span>
+                </div>
+            </a>
+            <a href="#"
+                class="category-card relative rounded-2xl overflow-hidden group h-72 sm:h-80 block sm:col-span-2 lg:col-span-1"><img
+                    src="https://images.unsplash.com/photo-1556306535-0f09a537f0a3?w=600&h=500&fit=crop&q=80"
+                    alt="Accessories"
+                    class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700"
+                    loading="lazy" />
+                <div class="absolute bottom-0 left-0 right-0 z-10 p-6">
+                    <h3 class="font-display text-2xl font-bold text-white">Accessories</h3><span
+                        class="text-sm text-white/70 group-hover:text-emerald-400 transition">Shop Now →</span>
+                </div>
+            </a>
+        </div>
+    </section>
+
+    <!-- Trending Collection -->
+    <section class="py-16 lg:py-24 bg-gray-50 dark:bg-darker overflow-hidden reveal">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 mb-10">
+            <div class="flex items-center justify-between">
+                <div>
+                    <h2 class="font-display text-3xl lg:text-4xl font-bold">Trending Now </h2>
+                    <p class="text-gray-500 dark:text-gray-400 mt-1">The hottest kicks everyone's wearing</p>
+                </div>
+            </div>
+        </div>
+        <div class="trending-marquee-wrapper relative">
+            <div
+                class="absolute left-0 top-0 bottom-0 w-24 z-10 bg-gradient-to-r from-gray-50 dark:from-darker to-transparent pointer-events-none">
+            </div>
+            <div
+                class="absolute right-0 top-0 bottom-0 w-24 z-10 bg-gradient-to-l from-gray-50 dark:from-darker to-transparent pointer-events-none">
+            </div>
+            <div class="trending-marquee-track flex gap-5 pb-4">
+                <div
+                    class="product-card min-w-[260px] sm:min-w-[280px] snap-start bg-white dark:bg-surface rounded-2xl overflow-hidden group cursor-pointer hover:shadow-xl transition-shadow">
+                    <div class="relative overflow-hidden bg-gray-100 dark:bg-surfaceLight aspect-square"><img
+                            src="https://images.unsplash.com/photo-1600269452121-4f2416e55c28?w=400&h=400&fit=crop&q=80"
+                            alt="Nike Dunk Low" class="w-full h-full object-cover" loading="lazy" /><span
+                            class="absolute top-3 left-3 px-3 py-1 bg-primary text-white text-xs font-bold rounded-full">Hot</span>
+                        <div
+                            class="absolute inset-0 bg-black/0 group-hover:bg-black/10 transition-colors flex items-center justify-center">
+                            <span
+                                class="opacity-0 group-hover:opacity-100 transition px-6 py-2 bg-white dark:bg-dark text-sm font-semibold rounded-full transform translate-y-4 group-hover:translate-y-0">Quick
+                                View</span>
+                        </div>
+                    </div>
+                    <div class="p-4">
+                        <p class="text-xs text-gray-500 dark:text-gray-400 uppercase tracking-wider">Nike</p>
+                        <h3 class="font-semibold mt-1 group-hover:text-primary transition">Dunk Low Panda</h3>
+                        <p class="text-primary font-bold mt-2">$120</p>
+                    </div>
+                </div>
+                <div
+                    class="product-card min-w-[260px] sm:min-w-[280px] snap-start bg-white dark:bg-surface rounded-2xl overflow-hidden group cursor-pointer hover:shadow-xl transition-shadow">
+                    <div class="relative overflow-hidden bg-gray-100 dark:bg-surfaceLight aspect-square"><img
+                            src="https://images.unsplash.com/photo-1607853202273-797f1c22a38e?w=400&h=400&fit=crop&q=80"
+                            alt="Jordan 1 High" class="w-full h-full object-cover" loading="lazy" /><span
+                            class="absolute top-3 left-3 px-3 py-1 bg-accent text-white text-xs font-bold rounded-full">Trending</span>
+                    </div>
+                    <div class="p-4">
+                        <p class="text-xs text-gray-500 dark:text-gray-400 uppercase tracking-wider">Jordan</p>
+                        <h3 class="font-semibold mt-1 group-hover:text-primary transition">Air Jordan 1 High OG</h3>
+                        <p class="text-primary font-bold mt-2">$180</p>
+                    </div>
+                </div>
+                <div
+                    class="product-card min-w-[260px] sm:min-w-[280px] snap-start bg-white dark:bg-surface rounded-2xl overflow-hidden group cursor-pointer hover:shadow-xl transition-shadow">
+                    <div class="relative overflow-hidden bg-gray-100 dark:bg-surfaceLight aspect-square"><img
+                            src="https://images.unsplash.com/photo-1551107696-a4b0c5a0d9a2?w=400&h=400&fit=crop&q=80"
+                            alt="New Balance 550" class="w-full h-full object-cover" loading="lazy" /></div>
+                    <div class="p-4">
+                        <p class="text-xs text-gray-500 dark:text-gray-400 uppercase tracking-wider">New Balance</p>
+                        <h3 class="font-semibold mt-1 group-hover:text-primary transition">550 White Green</h3>
+                        <p class="text-primary font-bold mt-2">$130</p>
+                    </div>
+                </div>
+                <div
+                    class="product-card min-w-[260px] sm:min-w-[280px] snap-start bg-white dark:bg-surface rounded-2xl overflow-hidden group cursor-pointer hover:shadow-xl transition-shadow">
+                    <div class="relative overflow-hidden bg-gray-100 dark:bg-surfaceLight aspect-square"><img
+                            src="https://images.unsplash.com/photo-1587563871167-1ee9c731aefb?w=400&h=400&fit=crop&q=80"
+                            alt="Yeezy Slide" class="w-full h-full object-cover" loading="lazy" /><span
+                            class="absolute top-3 left-3 px-3 py-1 bg-red-500 text-white text-xs font-bold rounded-full">Sold
+                            Out</span></div>
+                    <div class="p-4">
+                        <p class="text-xs text-gray-500 dark:text-gray-400 uppercase tracking-wider">Yeezy</p>
+                        <h3 class="font-semibold mt-1 group-hover:text-primary transition">Slide Onyx</h3>
+                        <p class="text-primary font-bold mt-2">$70</p>
+                    </div>
+                </div>
+                <div
+                    class="product-card min-w-[260px] sm:min-w-[280px] snap-start bg-white dark:bg-surface rounded-2xl overflow-hidden group cursor-pointer hover:shadow-xl transition-shadow">
+                    <div class="relative overflow-hidden bg-gray-100 dark:bg-surfaceLight aspect-square"><img
+                            src="https://images.unsplash.com/photo-1606107557195-0e29a4b5b4aa?w=400&h=400&fit=crop&q=80"
+                            alt="ASICS Gel-Kayano" class="w-full h-full object-cover" loading="lazy" /></div>
+                    <div class="p-4">
+                        <p class="text-xs text-gray-500 dark:text-gray-400 uppercase tracking-wider">ASICS</p>
+                        <h3 class="font-semibold mt-1 group-hover:text-primary transition">Gel-Kayano 14</h3>
+                        <p class="text-primary font-bold mt-2">$150</p>
+                    </div>
+                </div>
+                <div
+                    class="product-card min-w-[260px] sm:min-w-[280px] snap-start bg-white dark:bg-surface rounded-2xl overflow-hidden group cursor-pointer hover:shadow-xl transition-shadow">
+                    <div class="relative overflow-hidden bg-gray-100 dark:bg-surfaceLight aspect-square"><img
+                            src="https://images.unsplash.com/photo-1608231387042-66d1773070a5?w=400&h=400&fit=crop&q=80"
+                            alt="Adidas Samba OG" class="w-full h-full object-cover" loading="lazy" /><span
+                            class="absolute top-3 left-3 px-3 py-1 bg-emerald-500 text-white text-xs font-bold rounded-full">New</span>
+                    </div>
+                    <div class="p-4">
+                        <p class="text-xs text-gray-500 dark:text-gray-400 uppercase tracking-wider">Adidas</p>
+                        <h3 class="font-semibold mt-1 group-hover:text-primary transition">Samba OG White</h3>
+                        <p class="text-primary font-bold mt-2">$100</p>
+                    </div>
+                </div>
+                <!-- Duplicate set for seamless infinite loop -->
+                <div
+                    class="product-card flex-shrink-0 min-w-[260px] sm:min-w-[280px] bg-white dark:bg-surface rounded-2xl overflow-hidden group cursor-pointer hover:shadow-xl transition-shadow">
+                    <div class="relative overflow-hidden bg-gray-100 dark:bg-surfaceLight aspect-square"><img
+                            src="https://images.unsplash.com/photo-1600269452121-4f2416e55c28?w=400&h=400&fit=crop&q=80"
+                            alt="Nike Dunk Low" class="w-full h-full object-cover" loading="lazy" /><span
+                            class="absolute top-3 left-3 px-3 py-1 bg-primary text-white text-xs font-bold rounded-full">Hot</span>
+                        <div
+                            class="absolute inset-0 bg-black/0 group-hover:bg-black/10 transition-colors flex items-center justify-center">
+                            <span
+                                class="opacity-0 group-hover:opacity-100 transition px-6 py-2 bg-white dark:bg-dark text-sm font-semibold rounded-full transform translate-y-4 group-hover:translate-y-0">Quick
+                                View</span>
+                        </div>
+                    </div>
+                    <div class="p-4">
+                        <p class="text-xs text-gray-500 dark:text-gray-400 uppercase tracking-wider">Nike</p>
+                        <h3 class="font-semibold mt-1 group-hover:text-primary transition">Dunk Low Panda</h3>
+                        <p class="text-primary font-bold mt-2">$120</p>
+                    </div>
+                </div>
+                <div
+                    class="product-card flex-shrink-0 min-w-[260px] sm:min-w-[280px] bg-white dark:bg-surface rounded-2xl overflow-hidden group cursor-pointer hover:shadow-xl transition-shadow">
+                    <div class="relative overflow-hidden bg-gray-100 dark:bg-surfaceLight aspect-square"><img
+                            src="https://images.unsplash.com/photo-1607853202273-797f1c22a38e?w=400&h=400&fit=crop&q=80"
+                            alt="Jordan 1 High" class="w-full h-full object-cover" loading="lazy" /><span
+                            class="absolute top-3 left-3 px-3 py-1 bg-accent text-white text-xs font-bold rounded-full">Trending</span>
+                    </div>
+                    <div class="p-4">
+                        <p class="text-xs text-gray-500 dark:text-gray-400 uppercase tracking-wider">Jordan</p>
+                        <h3 class="font-semibold mt-1 group-hover:text-primary transition">Air Jordan 1 High OG</h3>
+                        <p class="text-primary font-bold mt-2">$180</p>
+                    </div>
+                </div>
+                <div
+                    class="product-card flex-shrink-0 min-w-[260px] sm:min-w-[280px] bg-white dark:bg-surface rounded-2xl overflow-hidden group cursor-pointer hover:shadow-xl transition-shadow">
+                    <div class="relative overflow-hidden bg-gray-100 dark:bg-surfaceLight aspect-square"><img
+                            src="https://images.unsplash.com/photo-1551107696-a4b0c5a0d9a2?w=400&h=400&fit=crop&q=80"
+                            alt="New Balance 550" class="w-full h-full object-cover" loading="lazy" /></div>
+                    <div class="p-4">
+                        <p class="text-xs text-gray-500 dark:text-gray-400 uppercase tracking-wider">New Balance</p>
+                        <h3 class="font-semibold mt-1 group-hover:text-primary transition">550 White Green</h3>
+                        <p class="text-primary font-bold mt-2">$130</p>
+                    </div>
+                </div>
+                <div
+                    class="product-card flex-shrink-0 min-w-[260px] sm:min-w-[280px] bg-white dark:bg-surface rounded-2xl overflow-hidden group cursor-pointer hover:shadow-xl transition-shadow">
+                    <div class="relative overflow-hidden bg-gray-100 dark:bg-surfaceLight aspect-square"><img
+                            src="https://images.unsplash.com/photo-1587563871167-1ee9c731aefb?w=400&h=400&fit=crop&q=80"
+                            alt="Yeezy Slide" class="w-full h-full object-cover" loading="lazy" /><span
+                            class="absolute top-3 left-3 px-3 py-1 bg-red-500 text-white text-xs font-bold rounded-full">Sold
+                            Out</span></div>
+                    <div class="p-4">
+                        <p class="text-xs text-gray-500 dark:text-gray-400 uppercase tracking-wider">Yeezy</p>
+                        <h3 class="font-semibold mt-1 group-hover:text-primary transition">Slide Onyx</h3>
+                        <p class="text-primary font-bold mt-2">$70</p>
+                    </div>
+                </div>
+                <div
+                    class="product-card flex-shrink-0 min-w-[260px] sm:min-w-[280px] bg-white dark:bg-surface rounded-2xl overflow-hidden group cursor-pointer hover:shadow-xl transition-shadow">
+                    <div class="relative overflow-hidden bg-gray-100 dark:bg-surfaceLight aspect-square"><img
+                            src="https://images.unsplash.com/photo-1606107557195-0e29a4b5b4aa?w=400&h=400&fit=crop&q=80"
+                            alt="ASICS Gel-Kayano" class="w-full h-full object-cover" loading="lazy" /></div>
+                    <div class="p-4">
+                        <p class="text-xs text-gray-500 dark:text-gray-400 uppercase tracking-wider">ASICS</p>
+                        <h3 class="font-semibold mt-1 group-hover:text-primary transition">Gel-Kayano 14</h3>
+                        <p class="text-primary font-bold mt-2">$150</p>
+                    </div>
+                </div>
+                <div
+                    class="product-card flex-shrink-0 min-w-[260px] sm:min-w-[280px] bg-white dark:bg-surface rounded-2xl overflow-hidden group cursor-pointer hover:shadow-xl transition-shadow">
+                    <div class="relative overflow-hidden bg-gray-100 dark:bg-surfaceLight aspect-square"><img
+                            src="https://images.unsplash.com/photo-1608231387042-66d1773070a5?w=400&h=400&fit=crop&q=80"
+                            alt="Adidas Samba OG" class="w-full h-full object-cover" loading="lazy" /><span
+                            class="absolute top-3 left-3 px-3 py-1 bg-emerald-500 text-white text-xs font-bold rounded-full">New</span>
+                    </div>
+                    <div class="p-4">
+                        <p class="text-xs text-gray-500 dark:text-gray-400 uppercase tracking-wider">Adidas</p>
+                        <h3 class="font-semibold mt-1 group-hover:text-primary transition">Samba OG White</h3>
+                        <p class="text-primary font-bold mt-2">$100</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Greatest Brands -->
+    <section class="py-16 lg:py-20 overflow-hidden reveal">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center mb-12">
+            <h2 class="font-display text-3xl lg:text-4xl font-bold">Greatest Brands</h2>
+            <p class="text-gray-500 dark:text-gray-400 mt-2">Shop from the most iconic names in sneakers and streetwear
+            </p>
+        </div>
+        <div class="brands-marquee-wrapper relative">
+            <div
+                class="absolute left-0 top-0 bottom-0 w-24 z-10 bg-gradient-to-r from-white dark:from-dark to-transparent pointer-events-none">
+            </div>
+            <div
+                class="absolute right-0 top-0 bottom-0 w-24 z-10 bg-gradient-to-l from-white dark:from-dark to-transparent pointer-events-none">
+            </div>
+            <div class="brands-marquee-track flex gap-8">
+                <!-- Nike -->
+                <a href="#"
+                    class="brand-logo flex-shrink-0 flex items-center justify-center w-44 h-24 bg-gray-100 dark:bg-surface rounded-xl hover:shadow-lg transition-shadow p-4"
+                    aria-label="Nike">
+                    <svg class="h-10 w-auto fill-gray-800 dark:fill-white" viewBox="0 0 69 30"
+                        xmlns="http://www.w3.org/2000/svg">
+                        <path
+                            d="M19.97 27.648c-2.297.89-4.263 1.17-5.92 1.17-3.266 0-5.093-1.476-4.983-4.5.062-1.72.747-4.416 1.532-6.903L14.58 6.09h5.51l-.842 2.67h3.35l-1.37 4.56h-3.37l-1.75 5.92c-.34 1.14-.53 2.02-.56 2.57-.06 1 .51 1.46 1.62 1.46.55 0 1.11-.09 1.52-.23l1.28 4.61zm8.37-15.96c-3.55 0-6.12 1.52-7.88 3.27l1.46-4.87h-5.5L11.2 28.59h5.5l2.58-8.71c.89-1.27 2.43-2.42 3.93-2.42 1.34 0 1.84.87 1.52 2.11L22.37 28.59h5.5l2.73-9.24c1-3.41.14-7.68-6.23-7.68zm28.5-.09c-3.19 0-5.78 1.18-7.69 3.13l.47-2.63h-5.28l-5.2 16.47h5.5l2.7-8.89c.83-1.26 2.4-2.24 3.88-2.24 1.35 0 1.86.87 1.54 2.11L50.37 28.5h5.5l2.73-9.24c.98-3.33.28-7.59-6.16-7.59zM10.4.35L.02 28.58h5.92L16.29.35H10.4z" />
+                    </svg>
+                </a>
+                <!-- Jordan -->
+                <a href="#"
+                    class="brand-logo flex-shrink-0 flex items-center justify-center w-44 h-24 bg-gray-100 dark:bg-surface rounded-xl hover:shadow-lg transition-shadow p-4"
+                    aria-label="Jordan">
+                    <svg class="h-10 w-auto fill-gray-800 dark:fill-white" viewBox="0 0 50 50"
+                        xmlns="http://www.w3.org/2000/svg">
+                        <path
+                            d="M28.72 3.32c-2.34.82-4.24 2.72-5.59 4.8-.72 1.11-1.32 2.31-1.74 3.58-.44 1.31-.7 2.68-.73 4.06-.02.96.07 1.93.32 2.86.27.99.71 1.93 1.32 2.74.55.73 1.23 1.35 1.98 1.86.7.47 1.46.85 2.25 1.15 1.63.61 3.35.93 5.07 1.08 1.75.15 3.51.13 5.26-.01 1.66-.14 3.31-.42 4.9-.88 1.43-.41 2.82-.98 4.07-1.75.56-.34 1.09-.73 1.56-1.18.44-.42.82-.9 1.11-1.43.26-.48.43-1 .49-1.54.06-.56.02-1.13-.11-1.68-.12-.49-.31-.96-.56-1.39-.28-.48-.62-.91-1.01-1.3-.43-.43-.91-.81-1.42-1.13-.56-.35-1.16-.64-1.78-.88-1.32-.5-2.72-.8-4.13-.93-1.38-.13-2.78-.1-4.16.08-.62.08-1.23.2-1.82.38-.5.15-.98.35-1.42.62-.37.23-.7.51-.96.85-.22.28-.38.6-.47.95-.09.36-.11.73-.05 1.1.07.41.23.8.47 1.13.44.6 1.12 1 1.86 1.17.81.19 1.65.16 2.47.03.37-.06.74-.14 1.09-.27.31-.11.6-.26.86-.46.22-.17.4-.38.53-.63.1-.21.16-.43.16-.66 0-.28-.09-.56-.26-.79-.2-.27-.48-.47-.8-.57-.34-.11-.71-.12-1.06-.04-.3.07-.56.22-.78.42.34-.5.87-.83 1.46-.97.65-.15 1.34-.09 1.97.12.56.18 1.06.49 1.44.91.34.38.57.84.67 1.34.1.52.06 1.06-.12 1.56-.2.55-.55 1.04-1 1.42-.5.43-1.09.74-1.72.95-.69.22-1.41.35-2.14.39-.8.04-1.6 0-2.39-.14-1.7-.29-3.34-.9-4.76-1.82-.66-.42-1.27-.91-1.79-1.48-.48-.52-.87-1.11-1.16-1.74-.62-1.37-.77-2.93-.47-4.4.31-1.55 1.05-3 2.09-4.18 1.1-1.25 2.49-2.2 4.01-2.82 1.65-.67 3.44-.97 5.23-.92 1.88.06 3.74.5 5.41 1.31 1.56.76 2.93 1.83 3.99 3.14 1 1.24 1.69 2.7 2.02 4.25.35 1.64.32 3.35-.09 4.97-.38 1.5-1.11 2.89-2.11 4.07-1.06 1.25-2.39 2.24-3.86 2.95-1.58.76-3.29 1.22-5.09 1.48-1.93.28-3.89.3-5.83.06-1.87-.23-3.7-.72-5.4-1.48-1.58-.7-3.03-1.66-4.26-2.84-1.14-1.1-2.05-2.41-2.67-3.85-.58-1.35-.88-2.8-.88-4.26 0-1.6.33-3.19.96-4.66.69-1.6 1.68-3.06 2.91-4.28C18.13 5.57 19.09 4.74 20.15 4c1.12-.78 2.32-1.44 3.58-1.95 1.21-.49 2.48-.84 3.77-1.05.31-.05.62-.08.93-.11l.29 2.43z" />
+                    </svg>
+                </a>
+                <!-- Adidas -->
+                <a href="#"
+                    class="brand-logo flex-shrink-0 flex items-center justify-center w-44 h-24 bg-gray-100 dark:bg-surface rounded-xl hover:shadow-lg transition-shadow p-4"
+                    aria-label="Adidas">
+                    <svg class="h-10 w-auto fill-gray-800 dark:fill-white" viewBox="0 0 120 80"
+                        xmlns="http://www.w3.org/2000/svg">
+                        <polygon points="60,5 75,30 45,30" />
+                        <polygon points="40,10 60,45 20,45" />
+                        <polygon points="80,10 100,45 60,45" /><text x="60" y="70" font-family="Arial Black, sans-serif"
+                            font-size="18" font-weight="900" text-anchor="middle" letter-spacing="3">ADIDAS</text>
+                    </svg>
+                </a>
+                <!-- New Balance -->
+                <a href="#"
+                    class="brand-logo flex-shrink-0 flex items-center justify-center w-44 h-24 bg-gray-100 dark:bg-surface rounded-xl hover:shadow-lg transition-shadow p-4"
+                    aria-label="New Balance">
+                    <svg class="h-8 w-auto fill-gray-800 dark:fill-white" viewBox="0 0 200 50"
+                        xmlns="http://www.w3.org/2000/svg"><text x="100" y="36" font-family="Arial Black, sans-serif"
+                            font-size="26" font-weight="900" text-anchor="middle" letter-spacing="1">NEW
+                            BALANCE</text></svg>
+                </a>
+                <!-- ASICS -->
+                <a href="#"
+                    class="brand-logo flex-shrink-0 flex items-center justify-center w-44 h-24 bg-gray-100 dark:bg-surface rounded-xl hover:shadow-lg transition-shadow p-4"
+                    aria-label="ASICS">
+                    <svg class="h-8 w-auto fill-gray-800 dark:fill-white" viewBox="0 0 120 40"
+                        xmlns="http://www.w3.org/2000/svg"><text x="60" y="30" font-family="Arial Black, sans-serif"
+                            font-size="28" font-weight="900" text-anchor="middle" letter-spacing="4">ASICS</text></svg>
+                </a>
+                <!-- Yeezy -->
+                <a href="#"
+                    class="brand-logo flex-shrink-0 flex items-center justify-center w-44 h-24 bg-gray-100 dark:bg-surface rounded-xl hover:shadow-lg transition-shadow p-4"
+                    aria-label="Yeezy">
+                    <svg class="h-8 w-auto fill-gray-800 dark:fill-white" viewBox="0 0 120 40"
+                        xmlns="http://www.w3.org/2000/svg"><text x="60" y="30" font-family="Arial Black, sans-serif"
+                            font-size="28" font-weight="900" text-anchor="middle" letter-spacing="5">YEEZY</text></svg>
+                </a>
+                <!-- Duplicate set for seamless infinite loop -->
+                <a href="#"
+                    class="brand-logo flex-shrink-0 flex items-center justify-center w-44 h-24 bg-gray-100 dark:bg-surface rounded-xl hover:shadow-lg transition-shadow p-4"
+                    aria-label="Nike">
+                    <svg class="h-10 w-auto fill-gray-800 dark:fill-white" viewBox="0 0 69 30"
+                        xmlns="http://www.w3.org/2000/svg">
+                        <path
+                            d="M19.97 27.648c-2.297.89-4.263 1.17-5.92 1.17-3.266 0-5.093-1.476-4.983-4.5.062-1.72.747-4.416 1.532-6.903L14.58 6.09h5.51l-.842 2.67h3.35l-1.37 4.56h-3.37l-1.75 5.92c-.34 1.14-.53 2.02-.56 2.57-.06 1 .51 1.46 1.62 1.46.55 0 1.11-.09 1.52-.23l1.28 4.61zm8.37-15.96c-3.55 0-6.12 1.52-7.88 3.27l1.46-4.87h-5.5L11.2 28.59h5.5l2.58-8.71c.89-1.27 2.43-2.42 3.93-2.42 1.34 0 1.84.87 1.52 2.11L22.37 28.59h5.5l2.73-9.24c1-3.41.14-7.68-6.23-7.68zm28.5-.09c-3.19 0-5.78 1.18-7.69 3.13l.47-2.63h-5.28l-5.2 16.47h5.5l2.7-8.89c.83-1.26 2.4-2.24 3.88-2.24 1.35 0 1.86.87 1.54 2.11L50.37 28.5h5.5l2.73-9.24c.98-3.33.28-7.59-6.16-7.59zM10.4.35L.02 28.58h5.92L16.29.35H10.4z" />
+                    </svg>
+                </a>
+                <a href="#"
+                    class="brand-logo flex-shrink-0 flex items-center justify-center w-44 h-24 bg-gray-100 dark:bg-surface rounded-xl hover:shadow-lg transition-shadow p-4"
+                    aria-label="Jordan">
+                    <svg class="h-10 w-auto fill-gray-800 dark:fill-white" viewBox="0 0 50 50"
+                        xmlns="http://www.w3.org/2000/svg">
+                        <path
+                            d="M28.72 3.32c-2.34.82-4.24 2.72-5.59 4.8-.72 1.11-1.32 2.31-1.74 3.58-.44 1.31-.7 2.68-.73 4.06-.02.96.07 1.93.32 2.86.27.99.71 1.93 1.32 2.74.55.73 1.23 1.35 1.98 1.86.7.47 1.46.85 2.25 1.15 1.63.61 3.35.93 5.07 1.08 1.75.15 3.51.13 5.26-.01 1.66-.14 3.31-.42 4.9-.88 1.43-.41 2.82-.98 4.07-1.75.56-.34 1.09-.73 1.56-1.18.44-.42.82-.9 1.11-1.43.26-.48.43-1 .49-1.54.06-.56.02-1.13-.11-1.68-.12-.49-.31-.96-.56-1.39-.28-.48-.62-.91-1.01-1.3-.43-.43-.91-.81-1.42-1.13-.56-.35-1.16-.64-1.78-.88-1.32-.5-2.72-.8-4.13-.93-1.38-.13-2.78-.1-4.16.08-.62.08-1.23.2-1.82.38-.5.15-.98.35-1.42.62-.37.23-.7.51-.96.85-.22.28-.38.6-.47.95-.09.36-.11.73-.05 1.1.07.41.23.8.47 1.13.44.6 1.12 1 1.86 1.17.81.19 1.65.16 2.47.03.37-.06.74-.14 1.09-.27.31-.11.6-.26.86-.46.22-.17.4-.38.53-.63.1-.21.16-.43.16-.66 0-.28-.09-.56-.26-.79-.2-.27-.48-.47-.8-.57-.34-.11-.71-.12-1.06-.04-.3.07-.56.22-.78.42.34-.5.87-.83 1.46-.97.65-.15 1.34-.09 1.97.12.56.18 1.06.49 1.44.91.34.38.57.84.67 1.34.1.52.06 1.06-.12 1.56-.2.55-.55 1.04-1 1.42-.5.43-1.09.74-1.72.95-.69.22-1.41.35-2.14.39-.8.04-1.6 0-2.39-.14-1.7-.29-3.34-.9-4.76-1.82-.66-.42-1.27-.91-1.79-1.48-.48-.52-.87-1.11-1.16-1.74-.62-1.37-.77-2.93-.47-4.4.31-1.55 1.05-3 2.09-4.18 1.1-1.25 2.49-2.2 4.01-2.82 1.65-.67 3.44-.97 5.23-.92 1.88.06 3.74.5 5.41 1.31 1.56.76 2.93 1.83 3.99 3.14 1 1.24 1.69 2.7 2.02 4.25.35 1.64.32 3.35-.09 4.97-.38 1.5-1.11 2.89-2.11 4.07-1.06 1.25-2.39 2.24-3.86 2.95-1.58.76-3.29 1.22-5.09 1.48-1.93.28-3.89.3-5.83.06-1.87-.23-3.7-.72-5.4-1.48-1.58-.7-3.03-1.66-4.26-2.84-1.14-1.1-2.05-2.41-2.67-3.85-.58-1.35-.88-2.8-.88-4.26 0-1.6.33-3.19.96-4.66.69-1.6 1.68-3.06 2.91-4.28C18.13 5.57 19.09 4.74 20.15 4c1.12-.78 2.32-1.44 3.58-1.95 1.21-.49 2.48-.84 3.77-1.05.31-.05.62-.08.93-.11l.29 2.43z" />
+                    </svg>
+                </a>
+                <a href="#"
+                    class="brand-logo flex-shrink-0 flex items-center justify-center w-44 h-24 bg-gray-100 dark:bg-surface rounded-xl hover:shadow-lg transition-shadow p-4"
+                    aria-label="Adidas">
+                    <svg class="h-10 w-auto fill-gray-800 dark:fill-white" viewBox="0 0 120 80"
+                        xmlns="http://www.w3.org/2000/svg">
+                        <polygon points="60,5 75,30 45,30" />
+                        <polygon points="40,10 60,45 20,45" />
+                        <polygon points="80,10 100,45 60,45" /><text x="60" y="70" font-family="Arial Black, sans-serif"
+                            font-size="18" font-weight="900" text-anchor="middle" letter-spacing="3">ADIDAS</text>
+                    </svg>
+                </a>
+                <a href="#"
+                    class="brand-logo flex-shrink-0 flex items-center justify-center w-44 h-24 bg-gray-100 dark:bg-surface rounded-xl hover:shadow-lg transition-shadow p-4"
+                    aria-label="New Balance">
+                    <svg class="h-8 w-auto fill-gray-800 dark:fill-white" viewBox="0 0 200 50"
+                        xmlns="http://www.w3.org/2000/svg"><text x="100" y="36" font-family="Arial Black, sans-serif"
+                            font-size="26" font-weight="900" text-anchor="middle" letter-spacing="1">NEW
+                            BALANCE</text></svg>
+                </a>
+                <a href="#"
+                    class="brand-logo flex-shrink-0 flex items-center justify-center w-44 h-24 bg-gray-100 dark:bg-surface rounded-xl hover:shadow-lg transition-shadow p-4"
+                    aria-label="ASICS">
+                    <svg class="h-8 w-auto fill-gray-800 dark:fill-white" viewBox="0 0 120 40"
+                        xmlns="http://www.w3.org/2000/svg"><text x="60" y="30" font-family="Arial Black, sans-serif"
+                            font-size="28" font-weight="900" text-anchor="middle" letter-spacing="4">ASICS</text></svg>
+                </a>
+                <a href="#"
+                    class="brand-logo flex-shrink-0 flex items-center justify-center w-44 h-24 bg-gray-100 dark:bg-surface rounded-xl hover:shadow-lg transition-shadow p-4"
+                    aria-label="Yeezy">
+                    <svg class="h-8 w-auto fill-gray-800 dark:fill-white" viewBox="0 0 120 40"
+                        xmlns="http://www.w3.org/2000/svg"><text x="60" y="30" font-family="Arial Black, sans-serif"
+                            font-size="28" font-weight="900" text-anchor="middle" letter-spacing="5">YEEZY</text></svg>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- New Arrivals / Just Dropped -->
+    <section class="py-16 lg:py-24 bg-gray-50 dark:bg-darker reveal">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between mb-10">
+                <div>
+                    <h2 class="font-display text-3xl lg:text-4xl font-bold">Just Dropped </h2>
+                    <p class="text-gray-500 dark:text-gray-400 mt-1">Fresh arrivals you don't want to miss</p>
+                </div><a href="#"
+                    class="hidden sm:inline-flex px-6 py-2 border border-gray-300 dark:border-white/10 rounded-full text-sm font-semibold hover:bg-primary hover:text-white hover:border-primary transition">View
+                    All</a>
+            </div>
+            <div class="grid grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-6">
+                <div
+                    class="product-card bg-white dark:bg-surface rounded-2xl overflow-hidden group cursor-pointer hover:shadow-xl transition-shadow">
+                    <div class="relative overflow-hidden bg-gray-100 dark:bg-surfaceLight aspect-square"><img
+                            src="https://images.unsplash.com/photo-1575537302964-96cd47c06b1b?w=400&h=400&fit=crop&q=80"
+                            alt="Jordan 4 Bred Reimagined" class="w-full h-full object-cover" loading="lazy" /><span
+                            class="absolute top-3 left-3 px-3 py-1 bg-emerald-500 text-white text-xs font-bold rounded-full">New</span>
+                    </div>
+                    <div class="p-3 sm:p-4">
+                        <p class="text-xs text-gray-500 dark:text-gray-400 uppercase tracking-wider">Jordan</p>
+                        <h3 class="font-semibold mt-1 text-sm sm:text-base group-hover:text-primary transition">Air
+                            Jordan 4 Bred Reimagined</h3>
+                        <div class="flex items-center gap-2 mt-2"><span class="text-primary font-bold">$215</span></div>
+                    </div>
+                </div>
+                <div
+                    class="product-card bg-white dark:bg-surface rounded-2xl overflow-hidden group cursor-pointer hover:shadow-xl transition-shadow">
+                    <div class="relative overflow-hidden bg-gray-100 dark:bg-surfaceLight aspect-square"><img
+                            src="https://images.unsplash.com/photo-1556821840-3a63f95609a7?w=400&h=400&fit=crop&q=80"
+                            alt="Fear of God Essentials Hoodie" class="w-full h-full object-cover"
+                            loading="lazy" /><span
+                            class="absolute top-3 left-3 px-3 py-1 bg-emerald-500 text-white text-xs font-bold rounded-full">New</span>
+                    </div>
+                    <div class="p-3 sm:p-4">
+                        <p class="text-xs text-gray-500 dark:text-gray-400 uppercase tracking-wider">Essentials</p>
+                        <h3 class="font-semibold mt-1 text-sm sm:text-base group-hover:text-primary transition">FOG
+                            Essentials Hoodie</h3>
+                        <div class="flex items-center gap-2 mt-2"><span class="text-primary font-bold">$90</span></div>
+                    </div>
+                </div>
+                <div
+                    class="product-card bg-white dark:bg-surface rounded-2xl overflow-hidden group cursor-pointer hover:shadow-xl transition-shadow">
+                    <div class="relative overflow-hidden bg-gray-100 dark:bg-surfaceLight aspect-square"><img
+                            src="https://images.unsplash.com/photo-1595950653106-6c9ebd614d3a?w=400&h=400&fit=crop&q=80"
+                            alt="Nike Air Force 1" class="w-full h-full object-cover" loading="lazy" /></div>
+                    <div class="p-3 sm:p-4">
+                        <p class="text-xs text-gray-500 dark:text-gray-400 uppercase tracking-wider">Nike</p>
+                        <h3 class="font-semibold mt-1 text-sm sm:text-base group-hover:text-primary transition">Air
+                            Force 1 '07 Premium</h3>
+                        <div class="flex items-center gap-2 mt-2"><span class="text-primary font-bold">$135</span></div>
+                    </div>
+                </div>
+                <div
+                    class="product-card bg-white dark:bg-surface rounded-2xl overflow-hidden group cursor-pointer hover:shadow-xl transition-shadow">
+                    <div class="relative overflow-hidden bg-gray-100 dark:bg-surfaceLight aspect-square"><img
+                            src="https://images.unsplash.com/photo-1542291026-7eec264c27ff?w=400&h=400&fit=crop&q=80"
+                            alt="Saucony Shadow 6000" class="w-full h-full object-cover" loading="lazy" /><span
+                            class="absolute top-3 left-3 px-3 py-1 bg-emerald-500 text-white text-xs font-bold rounded-full">New</span>
+                    </div>
+                    <div class="p-3 sm:p-4">
+                        <p class="text-xs text-gray-500 dark:text-gray-400 uppercase tracking-wider">Saucony</p>
+                        <h3 class="font-semibold mt-1 text-sm sm:text-base group-hover:text-primary transition">Shadow
+                            6000</h3>
+                        <div class="flex items-center gap-2 mt-2"><span class="text-primary font-bold">$130</span></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Streetwear Essentials — Kick Game Style -->
+    <section class="py-12 lg:py-16 bg-white dark:bg-dark reveal" id="streetwear-essentials">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <!-- Header Row -->
+            <div class="flex items-center justify-between mb-8">
+                <h2
+                    class="font-display text-2xl sm:text-3xl lg:text-4xl font-black uppercase tracking-tight text-gray-900 dark:text-white">
+                    Streetwear Essentials</h2>
+                <a href="#"
+                    class="hidden sm:inline-flex items-center gap-2 px-6 py-3 border-2 border-gray-900 dark:border-white text-gray-900 dark:text-white text-xs sm:text-sm font-bold uppercase tracking-wider hover:bg-gray-900 hover:text-white dark:hover:bg-white dark:hover:text-gray-900 transition-all duration-300">
+                    Shop the Collection
+                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                            d="M17 8l4 4m0 0l-4 4m4-4H3" />
+                    </svg>
+                </a>
+            </div>
+
+            <!-- Product Grid — 2 cols mobile, 3 cols tablet, 5 cols desktop -->
+            <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-x-4 gap-y-8">
+
+                <!-- Row 1: Card 1 -->
+                <div class="kickgame-card group cursor-pointer">
+                    <div
+                        class="relative bg-gray-100 dark:bg-surfaceLight aspect-square overflow-hidden mb-3 rounded-2xl">
+                        <img src="https://images.unsplash.com/photo-1556821840-3a63f95609a7?w=400&h=400&fit=crop&q=80"
+                            alt="Essentials Oversized Hoodie Black"
+                            class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+                            loading="lazy" />
+                    </div>
+                    <div class="px-1">
+                        <p
+                            class="font-display text-[10px] sm:text-xs font-bold uppercase tracking-[0.15em] text-gray-500 dark:text-gray-400 mb-1">
+                            Essentials</p>
+                        <h3
+                            class="text-sm font-semibold text-gray-900 dark:text-white leading-snug mb-1 group-hover:text-primary transition-colors">
+                            Oversized Hoodie 'Core Black'</h3>
+                        <p class="text-[11px] text-gray-400 dark:text-gray-500 mb-2">Available in 8 sizes</p>
+                        <p class="text-sm font-bold text-gray-900 dark:text-white">From <span
+                                class="text-base">$95.00</span></p>
+                    </div>
+                </div>
+
+                <!-- Row 1: Card 2 -->
+                <div class="kickgame-card group cursor-pointer">
+                    <div
+                        class="relative bg-gray-100 dark:bg-surfaceLight aspect-square overflow-hidden mb-3 rounded-2xl">
+                        <img src="https://images.unsplash.com/photo-1551028719-00167b16eac5?w=400&h=400&fit=crop&q=80"
+                            alt="TNF Nuptse Puffer Jacket"
+                            class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+                            loading="lazy" />
+                    </div>
+                    <div class="px-1">
+                        <p
+                            class="font-display text-[10px] sm:text-xs font-bold uppercase tracking-[0.15em] text-gray-500 dark:text-gray-400 mb-1">
+                            The North Face</p>
+                        <h3
+                            class="text-sm font-semibold text-gray-900 dark:text-white leading-snug mb-1 group-hover:text-primary transition-colors">
+                            Nuptse Puffer Jacket 'Summit Black'</h3>
+                        <p class="text-[11px] text-gray-400 dark:text-gray-500 mb-2">Available in 6 sizes</p>
+                        <p class="text-sm font-bold text-gray-900 dark:text-white">From <span
+                                class="text-base">$280.00</span></p>
+                    </div>
+                </div>
+
+                <!-- Row 1: Card 3 — HOT RIGHT NOW -->
+                <div class="kickgame-card group cursor-pointer">
+                    <div
+                        class="relative bg-gray-100 dark:bg-surfaceLight aspect-square overflow-hidden mb-3 rounded-2xl">
+                        <img src="https://images.unsplash.com/photo-1578587018452-892bacefd3f2?w=400&h=400&fit=crop&q=80"
+                            alt="Stüssy Half-Zip Fleece"
+                            class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+                            loading="lazy" />
+                        <!-- HOT RIGHT NOW badge -->
+                        <div
+                            class="absolute bottom-0 left-0 right-0 bg-gray-900/90 dark:bg-white/90 backdrop-blur-sm px-3 py-2 flex items-center gap-2">
+                            <span class="inline-block w-2 h-2 rounded-full bg-orange-500 animate-pulse"></span>
+                            <span
+                                class="text-[10px] sm:text-xs font-bold uppercase tracking-wider text-white dark:text-gray-900">
+                                Hot Right Now!</span>
+                        </div>
+                    </div>
+                    <div class="px-1">
+                        <p
+                            class="font-display text-[10px] sm:text-xs font-bold uppercase tracking-[0.15em] text-gray-500 dark:text-gray-400 mb-1">
+                            Stüssy</p>
+                        <h3
+                            class="text-sm font-semibold text-gray-900 dark:text-white leading-snug mb-1 group-hover:text-primary transition-colors">
+                            Half-Zip Fleece Hoodie 'Cream'</h3>
+                        <p class="text-[11px] text-gray-400 dark:text-gray-500 mb-2">Available in 9 sizes</p>
+                        <p class="text-sm font-bold text-gray-900 dark:text-white">From <span
+                                class="text-base">$110.00</span></p>
+                    </div>
+                </div>
+
+                <!-- Row 1: Card 4 -->
+                <div class="kickgame-card group cursor-pointer">
+                    <div
+                        class="relative bg-gray-100 dark:bg-surfaceLight aspect-square overflow-hidden mb-3 rounded-2xl">
+                        <img src="https://images.unsplash.com/photo-1591047139829-d91aecb6caea?w=400&h=400&fit=crop&q=80"
+                            alt="Nike Varsity Bomber Jacket"
+                            class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+                            loading="lazy" />
+                    </div>
+                    <div class="px-1">
+                        <p
+                            class="font-display text-[10px] sm:text-xs font-bold uppercase tracking-[0.15em] text-gray-500 dark:text-gray-400 mb-1">
+                            Nike</p>
+                        <h3
+                            class="text-sm font-semibold text-gray-900 dark:text-white leading-snug mb-1 group-hover:text-primary transition-colors">
+                            Varsity Bomber Jacket 'Midnight Navy'</h3>
+                        <p class="text-[11px] text-gray-400 dark:text-gray-500 mb-2">Available in 7 sizes</p>
+                        <p class="text-sm font-bold text-gray-900 dark:text-white">From <span
+                                class="text-base">$175.00</span></p>
+                    </div>
+                </div>
+
+                <!-- Row 1: Card 5 -->
+                <div class="kickgame-card group cursor-pointer">
+                    <div
+                        class="relative bg-gray-100 dark:bg-surfaceLight aspect-square overflow-hidden mb-3 rounded-2xl">
+                        <img src="https://images.unsplash.com/photo-1611312449408-fcece27cdbb7?w=400&h=400&fit=crop&q=80"
+                            alt="Carhartt WIP Active Jacket"
+                            class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+                            loading="lazy" />
+                    </div>
+                    <div class="px-1">
+                        <p
+                            class="font-display text-[10px] sm:text-xs font-bold uppercase tracking-[0.15em] text-gray-500 dark:text-gray-400 mb-1">
+                            Carhartt WIP</p>
+                        <h3
+                            class="text-sm font-semibold text-gray-900 dark:text-white leading-snug mb-1 group-hover:text-primary transition-colors">
+                            Active Jacket 'Hamilton Brown'</h3>
+                        <p class="text-[11px] text-gray-400 dark:text-gray-500 mb-2">Available in 5 sizes</p>
+                        <p class="text-sm font-bold text-gray-900 dark:text-white">From <span
+                                class="text-base">$165.00</span></p>
+                    </div>
+                </div>
+
+                <!-- Row 2: Card 6 -->
+                <div class="kickgame-card group cursor-pointer">
+                    <div
+                        class="relative bg-gray-100 dark:bg-surfaceLight aspect-square overflow-hidden mb-3 rounded-2xl">
+                        <img src="https://images.unsplash.com/photo-1515886657613-9f3515b0c78f?w=400&h=400&fit=crop&q=80"
+                            alt="Champion Reverse Weave Hoodie"
+                            class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+                            loading="lazy" />
+                    </div>
+                    <div class="px-1">
+                        <p
+                            class="font-display text-[10px] sm:text-xs font-bold uppercase tracking-[0.15em] text-gray-500 dark:text-gray-400 mb-1">
+                            Champion</p>
+                        <h3
+                            class="text-sm font-semibold text-gray-900 dark:text-white leading-snug mb-1 group-hover:text-primary transition-colors">
+                            Reverse Weave Hoodie 'Oxford Grey'</h3>
+                        <p class="text-[11px] text-gray-400 dark:text-gray-500 mb-2">Available in 10 sizes</p>
+                        <p class="text-sm font-bold text-gray-900 dark:text-white">From <span
+                                class="text-base">$68.00</span></p>
+                    </div>
+                </div>
+
+                <!-- Row 2: Card 7 -->
+                <div class="kickgame-card group cursor-pointer">
+                    <div
+                        class="relative bg-gray-100 dark:bg-surfaceLight aspect-square overflow-hidden mb-3 rounded-2xl">
+                        <img src="https://images.unsplash.com/photo-1548126032-079a0fb0099d?w=400&h=400&fit=crop&q=80"
+                            alt="Adidas Originals Puffer"
+                            class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+                            loading="lazy" />
+                    </div>
+                    <div class="px-1">
+                        <p
+                            class="font-display text-[10px] sm:text-xs font-bold uppercase tracking-[0.15em] text-gray-500 dark:text-gray-400 mb-1">
+                            Adidas</p>
+                        <h3
+                            class="text-sm font-semibold text-gray-900 dark:text-white leading-snug mb-1 group-hover:text-primary transition-colors">
+                            Originals Puffer Jacket 'Core Black'</h3>
+                        <p class="text-[11px] text-gray-400 dark:text-gray-500 mb-2">Available in 7 sizes</p>
+                        <p class="text-sm font-bold text-gray-900 dark:text-white">From <span
+                                class="text-base">$145.00</span></p>
+                    </div>
+                </div>
+
+                <!-- Row 2: Card 8 — HOT RIGHT NOW -->
+                <div class="kickgame-card group cursor-pointer">
+                    <div
+                        class="relative bg-gray-100 dark:bg-surfaceLight aspect-square overflow-hidden mb-3 rounded-2xl">
+                        <img src="https://images.unsplash.com/photo-1620799140408-edc6dcb6d633?w=400&h=400&fit=crop&q=80"
+                            alt="FOG Essentials Hoodie Sage"
+                            class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+                            loading="lazy" />
+                        <!-- HOT RIGHT NOW badge -->
+                        <div
+                            class="absolute bottom-0 left-0 right-0 bg-gray-900/90 dark:bg-white/90 backdrop-blur-sm px-3 py-2 flex items-center gap-2">
+                            <span class="inline-block w-2 h-2 rounded-full bg-orange-500 animate-pulse"></span>
+                            <span
+                                class="text-[10px] sm:text-xs font-bold uppercase tracking-wider text-white dark:text-gray-900">
+                                Hot Right Now!</span>
+                        </div>
+                    </div>
+                    <div class="px-1">
+                        <p
+                            class="font-display text-[10px] sm:text-xs font-bold uppercase tracking-[0.15em] text-gray-500 dark:text-gray-400 mb-1">
+                            Fear of God</p>
+                        <h3
+                            class="text-sm font-semibold text-gray-900 dark:text-white leading-snug mb-1 group-hover:text-primary transition-colors">
+                            Essentials Hoodie 'Sage Green'</h3>
+                        <p class="text-[11px] text-gray-400 dark:text-gray-500 mb-2">Available in 6 sizes</p>
+                        <p class="text-sm font-bold text-gray-900 dark:text-white">From <span
+                                class="text-base">$90.00</span></p>
+                    </div>
+                </div>
+
+                <!-- Row 2: Card 9 -->
+                <div class="kickgame-card group cursor-pointer">
+                    <div
+                        class="relative bg-gray-100 dark:bg-surfaceLight aspect-square overflow-hidden mb-3 rounded-2xl">
+                        <img src="https://images.unsplash.com/photo-1495105787522-5334e3ffa0ef?w=400&h=400&fit=crop&q=80"
+                            alt="Supreme Box Logo Hoodie"
+                            class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+                            loading="lazy" />
+                    </div>
+                    <div class="px-1">
+                        <p
+                            class="font-display text-[10px] sm:text-xs font-bold uppercase tracking-[0.15em] text-gray-500 dark:text-gray-400 mb-1">
+                            Supreme</p>
+                        <h3
+                            class="text-sm font-semibold text-gray-900 dark:text-white leading-snug mb-1 group-hover:text-primary transition-colors">
+                            Box Logo Hoodie 'Ash Grey'</h3>
+                        <p class="text-[11px] text-gray-400 dark:text-gray-500 mb-2">Available in 4 sizes</p>
+                        <p class="text-sm font-bold text-gray-900 dark:text-white">From <span
+                                class="text-base">$320.00</span></p>
+                    </div>
+                </div>
+
+                <!-- Row 2: Card 10 -->
+                <div class="kickgame-card group cursor-pointer">
+                    <div
+                        class="relative bg-gray-100 dark:bg-surfaceLight aspect-square overflow-hidden mb-3 rounded-2xl">
+                        <img src="https://images.unsplash.com/photo-1544022613-e87ca75a784a?w=400&h=400&fit=crop&q=80"
+                            alt="Nike Tech Fleece Windrunner"
+                            class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+                            loading="lazy" />
+                    </div>
+                    <div class="px-1">
+                        <p
+                            class="font-display text-[10px] sm:text-xs font-bold uppercase tracking-[0.15em] text-gray-500 dark:text-gray-400 mb-1">
+                            Nike</p>
+                        <h3
+                            class="text-sm font-semibold text-gray-900 dark:text-white leading-snug mb-1 group-hover:text-primary transition-colors">
+                            Tech Fleece Windrunner 'Dark Heather'</h3>
+                        <p class="text-[11px] text-gray-400 dark:text-gray-500 mb-2">Available in 8 sizes</p>
+                        <p class="text-sm font-bold text-gray-900 dark:text-white">From <span
+                                class="text-base">$130.00</span></p>
+                    </div>
+                </div>
+
+            </div>
+
+            <!-- Mobile CTA -->
+            <div class="mt-8 sm:hidden text-center">
+                <a href="#"
+                    class="inline-flex items-center gap-2 px-6 py-3 border-2 border-gray-900 dark:border-white text-gray-900 dark:text-white text-xs font-bold uppercase tracking-wider hover:bg-gray-900 hover:text-white dark:hover:bg-white dark:hover:text-gray-900 transition-all duration-300">
+                    Shop the Collection
+                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                            d="M17 8l4 4m0 0l-4 4m4-4H3" />
+                    </svg>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Spotlight Section -->
+    <section class="py-16 lg:py-24 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 reveal">
+        <div class="grid lg:grid-cols-2 gap-8 items-center">
+            <div class="relative rounded-2xl overflow-hidden aspect-square lg:aspect-auto lg:h-[500px]"><img
+                    src="https://images.unsplash.com/photo-1556906781-9a412961c28c?w=700&h=500&fit=crop&q=80"
+                    alt="Spotlight Collection" class="w-full h-full object-cover" loading="lazy" /></div>
+            <div class="lg:pl-8">
+                <span class="text-primary text-sm font-bold uppercase tracking-widest">Spotlight</span>
+                <h2 class="font-display text-3xl lg:text-5xl font-bold mt-3 mb-4">The Culture<br />Collection</h2>
+                <p class="text-gray-500 dark:text-gray-400 text-lg mb-6 leading-relaxed">Where streetwear meets luxury.
+                    Curated pieces from the most influential brands shaping modern fashion culture. Authentic, rare, and
+                    only at KICKZONE.</p>
+                <div class="flex flex-col sm:flex-row gap-6 mb-8">
+                    <div><span class="font-display text-3xl font-bold text-primary">200+</span>
+                        <p class="text-sm text-gray-500 dark:text-gray-400">Exclusive Styles</p>
+                    </div>
+                    <div><span class="font-display text-3xl font-bold text-primary">50+</span>
+                        <p class="text-sm text-gray-500 dark:text-gray-400">Premium Brands</p>
+                    </div>
+                    <div><span class="font-display text-3xl font-bold text-primary">100%</span>
+                        <p class="text-sm text-gray-500 dark:text-gray-400">Authenticated</p>
+                    </div>
+                </div>
+                <a href="#"
+                    class="inline-flex px-8 py-3 bg-primary hover:bg-primary/80 text-white font-semibold rounded-full transition-all hover:scale-105">Explore
+                    Collection</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Best Sellers -->
+    <section class="py-16 lg:py-24 bg-gray-50 dark:bg-darker scroll-section reveal">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between mb-10">
+                <h2 class="font-display text-3xl lg:text-4xl font-bold">Best Sellers </h2>
+                <div class="hidden sm:flex gap-2"><button
+                        class="scroll-btn-left w-10 h-10 rounded-full border border-gray-300 dark:border-white/10 flex items-center justify-center hover:bg-primary hover:text-white hover:border-primary transition"
+                        aria-label="Scroll left"><svg class="w-4 h-4" fill="none" stroke="currentColor"
+                            viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7" />
+                        </svg></button><button
+                        class="scroll-btn-right w-10 h-10 rounded-full border border-gray-300 dark:border-white/10 flex items-center justify-center hover:bg-primary hover:text-white hover:border-primary transition"
+                        aria-label="Scroll right"><svg class="w-4 h-4" fill="none" stroke="currentColor"
+                            viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7" />
+                        </svg></button></div>
+            </div>
+            <div class="scroll-container flex gap-5 overflow-x-auto pb-4 snap-x snap-mandatory"
+                style="-webkit-overflow-scrolling:touch">
+                <div
+                    class="product-card min-w-[260px] sm:min-w-[280px] snap-start bg-white dark:bg-surface rounded-2xl overflow-hidden group cursor-pointer hover:shadow-xl transition-shadow">
+                    <div class="relative overflow-hidden bg-gray-100 dark:bg-surfaceLight aspect-square"><img
+                            src="https://images.unsplash.com/photo-1584735175315-9d5df23860e6?w=400&h=400&fit=crop&q=80"
+                            alt="Travis Scott Jordan 1" class="w-full h-full object-cover" loading="lazy" /><span
+                            class="absolute top-3 left-3 px-3 py-1 bg-yellow-500 text-black text-xs font-bold rounded-full">Best
+                            Seller</span></div>
+                    <div class="p-4">
+                        <p class="text-xs text-gray-500 dark:text-gray-400 uppercase tracking-wider">Jordan x Travis
+                            Scott</p>
+                        <h3 class="font-semibold mt-1 group-hover:text-primary transition">AJ1 Low Reverse Mocha</h3>
+                        <p class="text-primary font-bold mt-2">$350</p>
+                    </div>
+                </div>
+                <div
+                    class="product-card min-w-[260px] sm:min-w-[280px] snap-start bg-white dark:bg-surface rounded-2xl overflow-hidden group cursor-pointer hover:shadow-xl transition-shadow">
+                    <div class="relative overflow-hidden bg-gray-100 dark:bg-surfaceLight aspect-square"><img
+                            src="https://images.unsplash.com/photo-1556821840-3a63f95609a7?w=400&h=400&fit=crop&q=80"
+                            alt="Stussy Hoodie" class="w-full h-full object-cover" loading="lazy" /><span
+                            class="absolute top-3 left-3 px-3 py-1 bg-yellow-500 text-black text-xs font-bold rounded-full">Best
+                            Seller</span></div>
+                    <div class="p-4">
+                        <p class="text-xs text-gray-500 dark:text-gray-400 uppercase tracking-wider">Stüssy</p>
+                        <h3 class="font-semibold mt-1 group-hover:text-primary transition">Basic Stüssy Hoodie</h3>
+                        <p class="text-primary font-bold mt-2">$85</p>
+                    </div>
+                </div>
+                <div
+                    class="product-card min-w-[260px] sm:min-w-[280px] snap-start bg-white dark:bg-surface rounded-2xl overflow-hidden group cursor-pointer hover:shadow-xl transition-shadow">
+                    <div class="relative overflow-hidden bg-gray-100 dark:bg-surfaceLight aspect-square"><img
+                            src="https://images.unsplash.com/photo-1539185441755-769473a23570?w=400&h=400&fit=crop&q=80"
+                            alt="New Balance 2002R" class="w-full h-full object-cover" loading="lazy" /></div>
+                    <div class="p-4">
+                        <p class="text-xs text-gray-500 dark:text-gray-400 uppercase tracking-wider">New Balance</p>
+                        <h3 class="font-semibold mt-1 group-hover:text-primary transition">2002R Protection Pack</h3>
+                        <p class="text-primary font-bold mt-2">$165</p>
+                    </div>
+                </div>
+                <div
+                    class="product-card min-w-[260px] sm:min-w-[280px] snap-start bg-white dark:bg-surface rounded-2xl overflow-hidden group cursor-pointer hover:shadow-xl transition-shadow">
+                    <div class="relative overflow-hidden bg-gray-100 dark:bg-surfaceLight aspect-square"><img
+                            src="https://images.unsplash.com/photo-1600269452121-4f2416e55c28?w=400&h=400&fit=crop&q=80"
+                            alt="Nike Zoom Vomero 5" class="w-full h-full object-cover" loading="lazy" /></div>
+                    <div class="p-4">
+                        <p class="text-xs text-gray-500 dark:text-gray-400 uppercase tracking-wider">Nike</p>
+                        <h3 class="font-semibold mt-1 group-hover:text-primary transition">Zoom Vomero 5</h3>
+                        <p class="text-primary font-bold mt-2">$160</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Testimonials -->
+    <section class="py-16 lg:py-24 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 reveal">
+        <div class="text-center mb-12">
+            <h2 class="font-display text-3xl lg:text-4xl font-bold">What Our Community Says</h2>
+            <p class="text-gray-500 dark:text-gray-400 mt-2">Trusted by over 50,000 sneakerheads worldwide</p>
+        </div>
+        <div class="grid md:grid-cols-3 gap-6">
+            <div class="testimonial-card bg-gray-50 dark:bg-surface rounded-2xl p-6 lg:p-8">
+                <div class="flex items-center gap-1 mb-4 text-yellow-400"><svg class="w-4 h-4" fill="currentColor"
+                        viewBox="0 0 20 20">
+                        <path
+                            d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z" />
+                    </svg><svg class="w-4 h-4" fill="currentColor" viewBox="0 0 20 20">
+                        <path
+                            d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z" />
+                    </svg><svg class="w-4 h-4" fill="currentColor" viewBox="0 0 20 20">
+                        <path
+                            d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z" />
+                    </svg><svg class="w-4 h-4" fill="currentColor" viewBox="0 0 20 20">
+                        <path
+                            d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z" />
+                    </svg><svg class="w-4 h-4" fill="currentColor" viewBox="0 0 20 20">
+                        <path
+                            d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z" />
+                    </svg></div>
+                <p class="text-gray-600 dark:text-gray-300 mb-4 leading-relaxed">"Got my Jordan 4s in 2 days. 100%
+                    legit, packaging was flawless. KICKZONE is my go-to now."</p>
+                <div class="flex items-center gap-3">
+                    <div
+                        class="w-10 h-10 bg-primary/20 rounded-full flex items-center justify-center text-primary font-bold text-sm">
+                        JM</div>
+                    <div>
+                        <p class="font-semibold text-sm">Jake M.</p>
+                        <p class="text-xs text-gray-500">Verified Buyer</p>
+                    </div>
+                </div>
+            </div>
+            <div class="testimonial-card bg-gray-50 dark:bg-surface rounded-2xl p-6 lg:p-8">
+                <div class="flex items-center gap-1 mb-4 text-yellow-400"><svg class="w-4 h-4" fill="currentColor"
+                        viewBox="0 0 20 20">
+                        <path
+                            d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z" />
+                    </svg><svg class="w-4 h-4" fill="currentColor" viewBox="0 0 20 20">
+                        <path
+                            d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z" />
+                    </svg><svg class="w-4 h-4" fill="currentColor" viewBox="0 0 20 20">
+                        <path
+                            d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z" />
+                    </svg><svg class="w-4 h-4" fill="currentColor" viewBox="0 0 20 20">
+                        <path
+                            d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z" />
+                    </svg><svg class="w-4 h-4" fill="currentColor" viewBox="0 0 20 20">
+                        <path
+                            d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z" />
+                    </svg></div>
+                <p class="text-gray-600 dark:text-gray-300 mb-4 leading-relaxed">"Best streetwear selection I've found
+                    online. The Essentials hoodie quality is top notch. Highly recommend."</p>
+                <div class="flex items-center gap-3">
+                    <div
+                        class="w-10 h-10 bg-accent/20 rounded-full flex items-center justify-center text-accent font-bold text-sm">
+                        SR</div>
+                    <div>
+                        <p class="font-semibold text-sm">Sarah R.</p>
+                        <p class="text-xs text-gray-500">Verified Buyer</p>
+                    </div>
+                </div>
+            </div>
+            <div class="testimonial-card bg-gray-50 dark:bg-surface rounded-2xl p-6 lg:p-8">
+                <div class="flex items-center gap-1 mb-4 text-yellow-400"><svg class="w-4 h-4" fill="currentColor"
+                        viewBox="0 0 20 20">
+                        <path
+                            d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z" />
+                    </svg><svg class="w-4 h-4" fill="currentColor" viewBox="0 0 20 20">
+                        <path
+                            d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z" />
+                    </svg><svg class="w-4 h-4" fill="currentColor" viewBox="0 0 20 20">
+                        <path
+                            d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z" />
+                    </svg><svg class="w-4 h-4" fill="currentColor" viewBox="0 0 20 20">
+                        <path
+                            d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z" />
+                    </svg><svg class="w-4 h-4" fill="currentColor" viewBox="0 0 20 20">
+                        <path
+                            d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z" />
+                    </svg></div>
+                <p class="text-gray-600 dark:text-gray-300 mb-4 leading-relaxed">"Scored a pair of grails I've been
+                    hunting for months. Legit check passed. Will be back for more!"</p>
+                <div class="flex items-center gap-3">
+                    <div
+                        class="w-10 h-10 bg-emerald-500/20 rounded-full flex items-center justify-center text-emerald-400 font-bold text-sm">
+                        DT</div>
+                    <div>
+                        <p class="font-semibold text-sm">Dan T.</p>
+                        <p class="text-xs text-gray-500">Verified Buyer</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Newsletter -->
+    <section class="py-16 lg:py-24 reveal">
+        <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+            <div
+                class="bg-gradient-to-br from-primary/10 via-accent/5 to-primary/10 dark:from-primary/20 dark:via-accent/10 dark:to-primary/20 rounded-3xl p-8 lg:p-16 border border-primary/10">
+                <h2 class="font-display text-3xl lg:text-4xl font-bold mb-3">Get 10% Off Your First Order</h2>
+                <p class="text-gray-500 dark:text-gray-400 mb-8 max-w-lg mx-auto">Join our newsletter for exclusive
+                    drops, early access, and special discounts. No spam, just heat.</p>
+                <form id="newsletter-form" class="flex flex-col sm:flex-row gap-3 max-w-md mx-auto">
+                    <input type="email" placeholder="Enter your email" required
+                        class="newsletter-input flex-1 px-5 py-3 bg-white dark:bg-dark border border-gray-300 dark:border-white/10 rounded-full text-sm outline-none focus:border-primary transition" />
+                    <button type="submit"
+                        class="px-8 py-3 bg-primary hover:bg-primary/80 text-white font-semibold rounded-full transition-all hover:scale-105 whitespace-nowrap">Subscribe</button>
+                </form>
+                <p id="newsletter-msg" class="hidden mt-4 text-emerald-500 font-semibold text-sm"></p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-gray-100 dark:bg-darker border-t border-gray-200 dark:border-white/5 pt-16 pb-8">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-2 md:grid-cols-4 gap-8 mb-12">
+                <div class="col-span-2 md:col-span-1">
+                    <a href="#" class="font-display text-2xl font-black">KICK<span class="text-primary">ZONE</span></a>
+                    <p class="mt-4 text-sm text-gray-500 dark:text-gray-400 leading-relaxed">Premium sneakers &amp;
+                        streetwear. 100% authentic, hand-verified. Shipping worldwide since 2020.</p>
+                    <div class="flex gap-3 mt-6">
+                        <a href="#"
+                            class="w-9 h-9 bg-gray-200 dark:bg-surface rounded-full flex items-center justify-center text-gray-500 hover:bg-primary hover:text-white transition"
+                            aria-label="Instagram"><svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24">
+                                <path
+                                    d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z" />
+                            </svg></a>
+                        <a href="#"
+                            class="w-9 h-9 bg-gray-200 dark:bg-surface rounded-full flex items-center justify-center text-gray-500 hover:bg-primary hover:text-white transition"
+                            aria-label="Twitter"><svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24">
+                                <path
+                                    d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z" />
+                            </svg></a>
+                        <a href="#"
+                            class="w-9 h-9 bg-gray-200 dark:bg-surface rounded-full flex items-center justify-center text-gray-500 hover:bg-primary hover:text-white transition"
+                            aria-label="TikTok"><svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24">
+                                <path
+                                    d="M19.59 6.69a4.83 4.83 0 01-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 01-2.88 2.5 2.89 2.89 0 01-2.89-2.89 2.89 2.89 0 012.89-2.89c.28 0 .54.04.79.1v-3.5a6.37 6.37 0 00-.79-.05A6.34 6.34 0 003.15 15.2a6.34 6.34 0 006.34 6.34 6.34 6.34 0 006.34-6.34V8.73a8.19 8.19 0 004.76 1.52v-3.4a4.85 4.85 0 01-1-.16z" />
+                            </svg></a>
+                        <a href="#"
+                            class="w-9 h-9 bg-gray-200 dark:bg-surface rounded-full flex items-center justify-center text-gray-500 hover:bg-primary hover:text-white transition"
+                            aria-label="YouTube"><svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24">
+                                <path
+                                    d="M23.498 6.186a3.016 3.016 0 00-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 00.502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 002.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 002.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z" />
+                            </svg></a>
+                    </div>
+                </div>
+                <div>
+                    <h4 class="font-display font-bold mb-4">Shop</h4>
+                    <ul class="space-y-2 text-sm text-gray-500 dark:text-gray-400">
+                        <li><a href="#" class="hover:text-primary transition">Sneakers</a></li>
+                        <li><a href="#" class="hover:text-primary transition">Streetwear</a></li>
+                        <li><a href="#" class="hover:text-primary transition">Accessories</a></li>
+                        <li><a href="#" class="hover:text-primary transition">New Arrivals</a></li>
+                        <li><a href="#" class="hover:text-primary transition">Best Sellers</a></li>
+                        <li><a href="#" class="hover:text-primary transition">Sale</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4 class="font-display font-bold mb-4">Information</h4>
+                    <ul class="space-y-2 text-sm text-gray-500 dark:text-gray-400">
+                        <li><a href="#" class="hover:text-primary transition">About Us</a></li>
+                        <li><a href="#" class="hover:text-primary transition">Authenticity</a></li>
+                        <li><a href="#" class="hover:text-primary transition">Gift Cards</a></li>
+                        <li><a href="#" class="hover:text-primary transition">Careers</a></li>
+                        <li><a href="#" class="hover:text-primary transition">Blog</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4 class="font-display font-bold mb-4">Customer Service</h4>
+                    <ul class="space-y-2 text-sm text-gray-500 dark:text-gray-400">
+                        <li><a href="#" class="hover:text-primary transition">Contact Us</a></li>
+                        <li><a href="#" class="hover:text-primary transition">FAQs</a></li>
+                        <li><a href="#" class="hover:text-primary transition">Shipping Policy</a></li>
+                        <li><a href="#" class="hover:text-primary transition">Returns &amp; Refunds</a></li>
+                        <li><a href="#" class="hover:text-primary transition">Track Order</a></li>
+                        <li><a href="#" class="hover:text-primary transition">Privacy Policy</a></li>
+                        <li><a href="#" class="hover:text-primary transition">Terms of Service</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div
+                class="border-t border-gray-200 dark:border-white/5 pt-8 flex flex-col sm:flex-row justify-between items-center gap-4">
+                <p class="text-sm text-gray-500 dark:text-gray-400">&copy; 2026 KICKZONE. All rights reserved.</p>
+                <div class="flex gap-4 text-sm text-gray-500 dark:text-gray-400">
+                    <span>Visa</span><span>Mastercard</span><span>PayPal</span><span>Apple Pay</span>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+
+</html>
